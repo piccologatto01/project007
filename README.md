@@ -37,3 +37,8 @@ python3 -m venv .venv
 
 В меню также можно сравнить две проверки, посмотреть статистику времени
 ответа и найти пять самых медленных страниц.
+
+## Команда
+
+- [@piccologatto01](https://github.com/piccologatto01)
+- [Екатерина (@mikayra)](https://github.com/mikayra)
