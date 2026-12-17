@@ -5,9 +5,7 @@ from argparse import ArgumentParser
 from contextlib import nullcontext
 from pathlib import Path
 from time import perf_counter
-
 import httpx
-
 import link_crawler as crawler
 import page_output as output
 from page_parser import resolve
