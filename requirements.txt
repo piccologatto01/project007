@@ -1,2 +1,4 @@
 httpx==0.29.0
 protego==0.7.0
+fastapi
+uvicorn
