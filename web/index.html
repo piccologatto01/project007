@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка сайта · Обход</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <nav aria-label="Разделы">
+    <a href="#check">Проверка</a>
+    <a href="#history">История</a>
+    <a href="#monitor">Мониторинг</a>
+  </nav>
+  <a class="docs" target="_blank" href="/docs" rel="noopener">REST API ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 id="heading">Проверка сайта</h1><p id="hint"></p></div>
+    <svg id="wave" viewBox="0 0 350 88" aria-hidden="true"></svg>
+  </div>
+  <div id="alert" role="alert" hidden></div>
+  <section id="check">
+    <form id="scan" class="card form">
+      <label class="stretch">Адрес сайта
+        <input type="url" name="url" required maxlength="2048"
+               value="https://education.yandex.ru/" autocomplete="url">
+      </label>
+      <label>Лимит страниц
+        <input name="limit" type="number" min="1" max="200" value="10" required>
+      </label>
+      <label title="Число переходов от начальной страницы">Глубина
+        <input name="depth" type="number" min="0" max="20" value="3" required>
+      </label>
+      <label title="Сколько запросов могут выполняться одновременно">Параллельно
+        <select name="workers">
+          <option>1</option><option>2</option>
+          <option selected>3</option><option>4</option>
+        </select>
+      </label>
+      <button class="primary" id="start">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 2 14 8 3 14Z" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linejoin="round"/>
+        </svg>Запустить
+      </button>
+      <div class="options">
+        <label class="toggle">
+          <input type="checkbox" name="sitemap" id="map">
+          Искать страницы в sitemap.xml
+        </label>
+        <label class="toggle">
+          <input type="checkbox" name="files" id="files">
+          Проверить файлы и изображения (до 10)
+        </label>
+      </div>
+    </form>
+    <div id="progress" class="card" hidden>
+      <div class="row apart">
+        <strong id="phase" role="status"></strong>
+        <div class="row">
+          <button class="compact" id="pause">Пауза</button>
+          <button class="compact" id="stop">Отменить</button>
+        </div>
+      </div>
+      <progress id="bar" max="1" value="0" aria-label="Ход проверки"></progress>
+      <div class="row apart sub"><span id="counts"></span><span id="elapsed"></span></div>
+      <small>Лимит задаёт максимум страниц. На паузе начатые запросы завершаются.</small>
+      <ol id="events"></ol>
+    </div>
+    <p id="notice" role="status" hidden>Проверка отменена. В историю ничего не добавлено.</p>
+    <div id="report"></div>
+  </section>
+  <section id="history" hidden>
+    <div class="card block">
+      <div class="row">
+        <label class="stretch">Сайт<select id="sites"></select></label>
+        <button id="compare" class="primary" disabled>Сравнить две проверки</button>
+      </div>
+      <p id="guide">Для сравнения отметь две проверки одного сайта.</p>
+      <div id="past"></div>
+    </div>
+    <div id="difference"></div>
+  </section>
+  <section id="monitor" hidden>
+    <div class="card block">
+      <form id="target" class="row">
+        <label class="stretch">Адрес для мониторинга
+          <input type="url" name="url" placeholder="https://example.org/"
+                 maxlength="2048" required>
+        </label>
+        <button class="primary">Добавить</button>
+        <button id="upload" type="button">Импорт списка</button>
+        <input id="file" type="file" accept=".txt,.csv" hidden>
+      </form>
+      <p>TXT или CSV в UTF-8, до 50 адресов, по одному на строку.
+        <a href="/assets/example.txt" download>Пример файла ↓</a></p>
+      <div id="imported" role="status"></div>
+    </div>
+    <div class="row apart"><h2>Сайты для мониторинга</h2>
+      <button id="runAll">Проверить список</button>
+    </div>
+    <p>Вручную проверяется по одной странице каждого сайта.
+      Для запуска каждые 30 минут предусмотрен шаблон crontab.example.</p>
+    <div class="card" id="watch"></div>
+    <h2>Статистика по сайтам</h2>
+    <p>Доступность — доля успешных замеров стартовой страницы.
+    Замедление — рост времени ответа хотя бы на 50 % и 200 мс.</p>
+    <div id="stats"></div>
+  </section>
+  <dialog id="edits" aria-labelledby="edit-title">
+    <form method="dialog" class="row apart">
+      <h2 id="edit-title"></h2>
+      <button class="compact" autofocus>Закрыть</button>
+    </form>
+    <p id="edit-url" class="sub"></p>
+    <div id="excerpts"></div>
+  </dialog>
+</main>
+<footer class="wrap">Обход &nbsp; / &nbsp; Проверка внутренних ссылок</footer>
+</body>
+</html>

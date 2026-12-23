@@ -15,3 +15,5 @@ __pycache__/
 /*.csv
 /*.rar
 /*.zip
+/data/*.sqlite3*
+/data/*.lock

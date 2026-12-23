@@ -1,3 +1,4 @@
-# Пример для macOS. Выполняется в 00 и 30 минут каждого часа.
-# Одна страница за запуск, результаты в data/checks. Меню не открывается.
-*/30 * * * * cd "папка где лежит проект" && mkdir -p data && .venv/bin/python -u pages.py https://education.yandex.ru/ --limit 1 --history data/checks --errors-only >> data/cron.log 2>&1
+# Шаблон macOS. Сначала добавь сайты в разделе «Мониторинг».
+# Каждые полчаса проверяется только стартовая страница каждого сайта.
+# Для другой папки измени путь. Этот файл не включает расписание автоматически.
+*/30 * * * * cd "$HOME/Desktop/project007" && mkdir -p data && .venv/bin/python -u pages.py --monitor >> data/cron.log 2>&1

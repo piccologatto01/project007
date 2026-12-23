@@ -1,4 +1,9 @@
 httpx==0.29.0
+httpcore==1.0.9
 protego==0.7.0
-fastapi
-uvicorn
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.20,<1
+websockets>=14,<17
+reportlab>=4.2,<5
+defusedxml>=0.7,<1
